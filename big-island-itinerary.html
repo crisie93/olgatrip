@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Big Island Itinerary · Aug 19–23, 2026</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   :root{
     --ink:#1c2733; --muted:#5b6b7a; --line:#e3e8ee; --bg:#f6f8fa; --card:#fff; --accent:#0e7c86;
@@ -108,6 +110,7 @@
     <button class="tab-btn" data-tab="costs">💸 Costs</button>
     <button class="tab-btn" data-tab="extras">✨ Extras</button>
     <button class="tab-btn" data-tab="map">🗺️ Map</button>
+    <button class="tab-btn" data-tab="livemap">🌍 Live map</button>
   </div>
 </header>
 
@@ -512,6 +515,66 @@
       setTimeout(function(){ var a=document.querySelector('.mk-btn.active'); show(a?a.dataset.day:'wed'); }, 80);
     });
     show('wed');
+  })();
+  </script>
+</section>
+
+<!-- ============ LIVE MAP TAB ============ -->
+<section id="livemap" class="tab-panel">
+  <h2>Live map</h2>
+  <div class="day-picker" id="lm-picker">
+    <button class="mk-btn active" data-day="all" style="--c:#243542">All week</button>
+    <button class="mk-btn" data-day="wed" style="--c:#ff6f61">Wed</button>
+    <button class="mk-btn" data-day="thu" style="--c:#e2571f">Thu</button>
+    <button class="mk-btn" data-day="fri" style="--c:#2f8f5b">Fri</button>
+    <button class="mk-btn" data-day="sat" style="--c:#0e7c86">Sat</button>
+    <button class="mk-btn" data-day="sun" style="--c:#6b5ca8">Sun</button>
+  </div>
+  <div id="leaflet-map" style="height:460px;border-radius:14px;overflow:hidden;border:1px solid var(--line);z-index:0"></div>
+  <div id="lm-legend" class="maptip" style="margin-top:10px;font-weight:600;color:var(--ink)"></div>
+
+  <script>
+  (function(){
+    var C={all:'#243542',wed:'#ff6f61',thu:'#e2571f',fri:'#2f8f5b',sat:'#0e7c86',sun:'#6b5ca8'};
+    var K=[19.642,-155.982]; // Kona House
+    var stops={
+      wed:[[19.7388,-156.0456,'Land · KOA'],[19.6446,-155.9915,'Foodland'],[19.5225,-155.9226,'Cacao tour'],K.concat('Kona House'),[19.558,-155.9636,'Manta rays · Keauhou']],
+      thu:[K.concat('Kona House'),[19.5225,-155.9226,'Greenwell coffee'],[19.4194,-155.2611,'Volcanoes NP'],K.concat('Home')],
+      fri:[K.concat('Kona House'),[19.640,-155.9969,'Brunch + market'],[19.6197,-155.9497,'Holualoa art village'],[19.5875,-155.9686,'Golden-hour photos'],K.concat('Home')],
+      sat:[K.concat('Kona House'),[19.9389,-155.8617,'Fairmont spa'],[19.9939,-155.8250,'Hāpuna Beach'],[20.0206,-155.6659,'Merriman’s · Waimea'],[19.7607,-155.4562,'Mauna Kea stargazing'],K.concat('Home')],
+      sun:[K.concat('Kona House'),[19.640,-155.9969,'Last beach morning'],[19.7388,-156.0456,'Fly home · KOA']]
+    };
+    var legend={all:'The whole week at a glance',wed:'Wed · arrive → cacao → manta rays',thu:'Thu · Greenwell coffee → Volcanoes NP',fri:'Fri · rest day — Holualoa + golden-hour photos',sat:'Sat · Fairmont spa → Hāpuna → Merriman’s → Mauna Kea',sun:'Sun · last morning → fly home'};
+    var map, layers={}, built=false;
+    function build(){
+      map=L.map('leaflet-map',{scrollWheelZoom:false}).setView([19.6,-155.5],9);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+        {attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:18}).addTo(map);
+      Object.keys(stops).forEach(function(day){
+        var grp=L.layerGroup(), pts=[];
+        stops[day].forEach(function(s){
+          var ll=[s[0],s[1]]; pts.push(ll);
+          L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:C[day],fillOpacity:1})
+            .bindTooltip(s[2],{direction:'top'}).bindPopup('<b>'+s[2]+'</b>').addTo(grp);
+        });
+        L.polyline(pts,{color:C[day],weight:4,opacity:.85}).addTo(grp);
+        layers[day]=grp;
+      });
+      built=true;
+    }
+    function show(day){
+      document.querySelectorAll('#lm-picker .mk-btn').forEach(function(b){b.classList.toggle('active',b.dataset.day===day);});
+      Object.keys(layers).forEach(function(d){map.removeLayer(layers[d]);});
+      var pts=[];
+      var days = day==='all' ? Object.keys(stops) : [day];
+      days.forEach(function(d){ layers[d].addTo(map); stops[d].forEach(function(s){pts.push([s[0],s[1]]);}); });
+      if(pts.length) map.fitBounds(pts,{padding:[35,35]});
+      document.getElementById('lm-legend').textContent=legend[day];
+    }
+    function init(){ if(!built) build(); setTimeout(function(){ map.invalidateSize(); var a=document.querySelector('#lm-picker .mk-btn.active'); show(a?a.dataset.day:'all'); },80); }
+    document.querySelectorAll('#lm-picker .mk-btn').forEach(function(b){ b.addEventListener('click',function(){ show(b.dataset.day); }); });
+    var tabBtn=document.querySelector('.tab-btn[data-tab="livemap"]');
+    if(tabBtn) tabBtn.addEventListener('click', init);
   })();
   </script>
 </section>
