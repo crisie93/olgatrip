@@ -109,8 +109,7 @@
     <button class="tab-btn active" data-tab="itinerary">📆 Itinerary</button>
     <button class="tab-btn" data-tab="costs">💸 Costs</button>
     <button class="tab-btn" data-tab="extras">✨ Extras</button>
-    <button class="tab-btn" data-tab="map">🗺️ Map</button>
-    <button class="tab-btn" data-tab="livemap">🌍 Live map</button>
+    <button class="tab-btn" data-tab="livemap">🗺️ Map</button>
   </div>
 </header>
 
@@ -176,7 +175,7 @@
     <tr class="relax"><td class="t">10:00 AM</td><td class="ic">☕</td><td class="a">Wake, coffee.</td></tr>
     <tr class="food"><td class="t">10:20 AM</td><td class="ic">🥐</td><td class="a">Grab-and-go breakfast; pack: water, warm layers, closed shoes, rain jacket.</td></tr>
     <tr class="transit"><td class="t">10:45 AM</td><td class="ic">🚗</td><td class="a">Drive south on Hwy 11 toward <a href="https://www.google.com/maps/search/?api=1&query=Hawaii+Volcanoes+National+Park" target="_blank" rel="noopener">Volcanoes NP</a>. <span class="drive">~2 hr 15 min total</span></td></tr>
-    <tr class="activity"><td class="t">11:20 AM</td><td class="ic">☕</td><td class="a"><b>Coffee stop — <a href="https://www.google.com/maps/search/?api=1&query=Greenwell+Farms+Kealakekua" target="_blank" rel="noopener">Greenwell Farms</a></b> (Kealakekua): free, award-winning seed-to-cup tour, ~45 min, right on the route. <span class="note">The island's best-reviewed coffee tour — and it breaks up the drive.</span></td></tr>
+    <tr class="activity"><td class="t">11:20 AM</td><td class="ic">☕</td><td class="a"><b>Coffee stop — <a href="https://www.google.com/maps/search/?api=1&query=Greenwell+Farms+Kealakekua" target="_blank" rel="noopener">Greenwell Farms</a></b> (Kealakekua): free, award-winning seed-to-cup tour, ~45 min, right on the route.</td></tr>
     <tr class="transit"><td class="t">12:05 PM</td><td class="ic">🚗</td><td class="a">Continue to the park. <span class="drive">~1 hr 20 min</span><span class="note">Optional detours off Hwy 11: <a href="https://www.google.com/maps/search/?api=1&query=Punaluu+Black+Sand+Beach" target="_blank" rel="noopener">Punaluʻu Black Sand Beach</a> + turtles (~30 min) · <a href="https://www.google.com/maps/search/?api=1&query=Papakolea+Green+Sand+Beach" target="_blank" rel="noopener">Papakōlea Green Sand Beach</a> at South Point (15-min detour + 2.5-mi hike or 4×4 shuttle — adds ~3 hr; only if you want an epic day).</span></td></tr>
     <tr class="food"><td class="t">1:30 PM</td><td class="ic">🍽️</td><td class="a">Late lunch at <a href="https://www.google.com/maps/search/?api=1&query=Volcano+House+Hawaii+Volcanoes+National+Park" target="_blank" rel="noopener"><span class="pic">Volcano House</span></a> — crater-rim dining room, or a picnic.</td></tr>
     <tr class="activity"><td class="t">2:15 PM</td><td class="ic">🌋</td><td class="a"><b>Crater Rim</b>: steam vents, Kīlauea overlooks + <a href="https://www.google.com/maps/search/?api=1&query=Nahuku+Thurston+Lava+Tube" target="_blank" rel="noopener">Nāhuku Lava Tube</a>.<span class="note">Check eruption status on USGS/NPS before you leave home.</span></td></tr>
@@ -397,131 +396,10 @@
   </script>
 </section>
 
-<!-- ============ MAP TAB ============ -->
-<section id="map" class="tab-panel">
-  <style>
-    .day-picker{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
-    .mk-btn{border:2px solid var(--c);color:var(--c);background:#fff;font:inherit;font-weight:700;
-      padding:8px 16px;border-radius:22px;cursor:pointer;transition:.15s}
-    .mk-btn.active{background:var(--c);color:#fff}
-    .map-wrap{background:linear-gradient(180deg,#e0f2f5,#c8e6ee);border:1px solid var(--line);
-      border-radius:16px;overflow:hidden}
-    .map-wrap svg{display:block;width:100%;height:auto}
-    .mk-island{stroke:#cdae7a;stroke-width:2.5}
-    .mk-dot{fill:#243542;stroke:#fff;stroke-width:2;transition:r .35s ease, fill .35s ease}
-    .mk-off{fill:#a7b6c2;stroke:#fff;stroke-width:1.5}
-    .mk-star{fill:#c2410c;stroke:#fff;stroke-width:1.5}
-    .mk-label{font-size:15px;fill:#33414d;font-weight:700;font-family:inherit}
-    .mk-sub{font-size:12.5px;fill:#7a8794;font-family:inherit}
-    .route{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}
-    #mk-legend{margin-top:12px;font-weight:600;color:var(--ink);min-height:22px}
-  </style>
-  <h2>Route map</h2>
-  <div class="day-picker">
-    <button class="mk-btn active" data-day="wed" style="--c:#ff6f61">Wed</button>
-    <button class="mk-btn" data-day="thu" style="--c:#e2571f">Thu</button>
-    <button class="mk-btn" data-day="fri" style="--c:#2f8f5b">Fri</button>
-    <button class="mk-btn" data-day="sat" style="--c:#0e7c86">Sat</button>
-    <button class="mk-btn" data-day="sun" style="--c:#6b5ca8">Sun</button>
-  </div>
-  <div class="map-wrap">
-    <svg viewBox="0 0 760 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Big Island route map">
-      <defs>
-        <radialGradient id="mk-sand" cx="42%" cy="36%" r="78%">
-          <stop offset="0%" stop-color="#faf0d6"/><stop offset="100%" stop-color="#e6cf9f"/>
-        </radialGradient>
-        <filter id="mk-shadow" x="-25%" y="-25%" width="150%" height="150%">
-          <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#2f5a63" flood-opacity="0.30"/>
-        </filter>
-      </defs>
-      <polygon points="188,90 288,120 365,159 470,240 529,288 605,325 650,360 600,408 560,430 470,472 352,501 300,552 274,585 215,500 170,378 140,318 118,285 150,222 214,192" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="11" style="filter:blur(4px)"/>
-      <polygon class="mk-island" points="188,90 288,120 365,159 470,240 529,288 605,325 650,360 600,408 560,430 470,472 352,501 300,552 274,585 215,500 170,378 140,318 118,285 150,222 214,192" fill="url(#mk-sand)" filter="url(#mk-shadow)"/>
-      <!-- mountains -->
-      <polygon points="300,332 356,332 328,296" fill="#d3bd8f"/><polygon points="328,296 356,332 328,332" fill="#bda876"/>
-      <polygon points="346,284 390,284 368,244" fill="#cdb488"/><polygon points="368,244 390,284 368,284" fill="#b39c6b"/>
-      <!-- compass -->
-      <g transform="translate(632,92)" opacity="0.78">
-        <circle r="19" fill="#ffffff" fill-opacity="0.5" stroke="#9c8560" stroke-width="1.4"/>
-        <polygon points="0,-14 5,3 0,-1 -5,3" fill="#c2410c"/>
-        <text x="0" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#7a6a58" font-family="inherit">N</text>
-      </g>
-      <text x="474" y="132" font-size="13" letter-spacing="3" fill="#a58f63" fill-opacity="0.75" font-weight="700" font-family="inherit">THE BIG ISLAND</text>
-      <polyline id="route-wed" class="route" stroke="#ff6f61" points="126,284 150,320 180,378 150,320 158,346"/>
-      <polyline id="route-thu" class="route" stroke="#e2571f" points="150,320 180,378 455,415 150,320"/>
-      <polyline id="route-fri" class="route" stroke="#2f8f5b" points="150,320 196,318 150,320"/>
-      <polyline id="route-sat" class="route" stroke="#0e7c86" points="150,320 214,206 292,190 366,256 150,320"/>
-      <polyline id="route-sun" class="route" stroke="#6b5ca8" points="150,320 126,284"/>
-      <circle class="mk-dot" data-days="wed sun" cx="126" cy="284" r="5"/>
-      <text class="mk-label" x="136" y="281">✈ KOA</text>
-      <polygon class="mk-star" points="150,308 154,317 164,317 156,323 159,333 150,327 141,333 144,323 136,317 146,317"/>
-      <text class="mk-label" text-anchor="end" x="140" y="322">Kona ★</text>
-      <circle class="mk-dot" data-days="wed" cx="158" cy="346" r="5"/>
-      <text class="mk-sub" x="168" y="349">Keauhou · manta</text>
-      <circle class="mk-dot" data-days="fri" cx="196" cy="318" r="5"/>
-      <text class="mk-label" x="206" y="314">Holualoa 🎨</text>
-      <circle class="mk-dot" data-days="wed thu" cx="180" cy="378" r="5"/>
-      <text class="mk-sub" x="190" y="381">Kealakekua · coffee + cacao</text>
-      <circle class="mk-dot" data-days="sat" cx="214" cy="206" r="5"/>
-      <text class="mk-label" x="224" y="205">Hāpuna · spa</text>
-      <circle class="mk-dot" data-days="sat" cx="292" cy="188" r="5"/>
-      <text class="mk-label" x="302" y="184">Waimea 🍽️</text>
-      <circle class="mk-dot" data-days="sat" cx="366" cy="256" r="5"/>
-      <text class="mk-label" x="376" y="258">Mauna Kea 🔭</text>
-      <circle class="mk-dot" data-days="thu" cx="455" cy="415" r="5"/>
-      <text class="mk-label" x="465" y="417">Volcanoes 🌋</text>
-      <circle class="mk-off" cx="348" cy="510" r="5"/>
-      <text class="mk-sub" x="358" y="513">Punaluʻu · black sand</text>
-      <circle class="mk-off" cx="286" cy="556" r="5"/>
-      <text class="mk-sub" text-anchor="end" x="276" y="558">green sand</text>
-      <circle class="mk-off" cx="520" cy="296" r="5"/>
-      <text class="mk-sub" text-anchor="end" x="510" y="298">Hilo (not visited)</text>
-    </svg>
-  </div>
-  <div id="mk-legend"></div>
-
-  <script>
-  (function(){
-    var pick = document.querySelectorAll('.mk-btn');
-    var colors = {wed:'#ff6f61',thu:'#e2571f',fri:'#2f8f5b',sat:'#0e7c86',sun:'#6b5ca8'};
-    var legend = {
-      wed:'Wed · Land KOA → Foodland → cacao (Kealakekua) → check in → manta rays (Keauhou)',
-      thu:'Thu · Kona → Greenwell coffee → Volcanoes NP → home',
-      fri:'Fri · Rest day: Kona brunch + market → Holualoa art village → golden-hour photos',
-      sat:'Sat · Kohala: Fairmont spa → Hāpuna → Merriman’s (Waimea) → Mauna Kea stargazing',
-      sun:'Sun · Last Kona morning → KOA → fly home to SFO'
-    };
-    function show(day){
-      pick.forEach(function(b){ b.classList.toggle('active', b.dataset.day===day); });
-      document.querySelectorAll('.route').forEach(function(r){ r.style.opacity=0; });
-      var c = colors[day];
-      document.querySelectorAll('.mk-dot').forEach(function(dot){
-        var days=(dot.getAttribute('data-days')||'').split(' ');
-        if(days.indexOf(day)>-1){ dot.setAttribute('r','7.5'); dot.setAttribute('fill',c); }
-        else { dot.setAttribute('r','5'); dot.setAttribute('fill','#243542'); }
-      });
-      var r = document.getElementById('route-'+day);
-      if(r){
-        r.style.opacity=1;
-        var len = r.getTotalLength();
-        r.style.transition='none'; r.style.strokeDasharray=len; r.style.strokeDashoffset=len;
-        r.getBoundingClientRect();
-        r.style.transition='stroke-dashoffset 1.1s ease'; r.style.strokeDashoffset=0;
-      }
-      var lg=document.getElementById('mk-legend'); if(lg) lg.textContent=legend[day];
-    }
-    pick.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.day); }); });
-    var mapTab = document.querySelector('.tab-btn[data-tab="map"]');
-    if(mapTab) mapTab.addEventListener('click', function(){
-      setTimeout(function(){ var a=document.querySelector('.mk-btn.active'); show(a?a.dataset.day:'wed'); }, 80);
-    });
-    show('wed');
-  })();
-  </script>
-</section>
 
 <!-- ============ LIVE MAP TAB ============ -->
 <section id="livemap" class="tab-panel">
-  <h2>Live map</h2>
+  <h2>Map</h2>
   <div class="day-picker" id="lm-picker">
     <button class="mk-btn active" data-day="all" style="--c:#243542">All week</button>
     <button class="mk-btn" data-day="wed" style="--c:#ff6f61">Wed</button>
@@ -537,28 +415,39 @@
   (function(){
     var C={all:'#243542',wed:'#ff6f61',thu:'#e2571f',fri:'#2f8f5b',sat:'#0e7c86',sun:'#6b5ca8'};
     var K=[19.642,-155.982]; // Kona House
+    var loop={thu:1,fri:1,sat:1};
+    var GS=[18.9375,-155.6467], BS=[19.1358,-155.5044]; // green + black sand
     var stops={
       wed:[[19.7388,-156.0456,'Land · KOA'],[19.6446,-155.9915,'Foodland'],[19.5225,-155.9226,'Cacao tour'],K.concat('Kona House'),[19.558,-155.9636,'Manta rays · Keauhou']],
-      thu:[K.concat('Kona House'),[19.5225,-155.9226,'Greenwell coffee'],[19.4194,-155.2611,'Volcanoes NP'],K.concat('Home')],
-      fri:[K.concat('Kona House'),[19.640,-155.9969,'Brunch + market'],[19.6197,-155.9497,'Holualoa art village'],[19.5875,-155.9686,'Golden-hour photos'],K.concat('Home')],
-      sat:[K.concat('Kona House'),[19.9389,-155.8617,'Fairmont spa'],[19.9939,-155.8250,'Hāpuna Beach'],[20.0206,-155.6659,'Merriman’s · Waimea'],[19.7607,-155.4562,'Mauna Kea stargazing'],K.concat('Home')],
+      thu:[K.concat('Kona House'),[19.5225,-155.9226,'Greenwell coffee'],[19.4194,-155.2611,'Volcanoes NP']],
+      fri:[K.concat('Kona House'),[19.640,-155.9969,'Brunch + market'],[19.6197,-155.9497,'Holualoa art village'],[19.5875,-155.9686,'Golden-hour photos']],
+      sat:[K.concat('Kona House'),[19.9389,-155.8617,'Fairmont spa'],[19.9939,-155.8250,'Hāpuna Beach'],[20.0206,-155.6659,'Merriman’s · Waimea'],[19.7607,-155.4562,'Mauna Kea stargazing']],
       sun:[K.concat('Kona House'),[19.640,-155.9969,'Last beach morning'],[19.7388,-156.0456,'Fly home · KOA']]
     };
-    var legend={all:'The whole week at a glance',wed:'Wed · arrive → cacao → manta rays',thu:'Thu · Greenwell coffee → Volcanoes NP',fri:'Fri · rest day — Holualoa + golden-hour photos',sat:'Sat · Fairmont spa → Hāpuna → Merriman’s → Mauna Kea',sun:'Sun · last morning → fly home'};
+    var legend={all:'The whole week at a glance',wed:'Wed · arrive → cacao → manta rays',thu:'Thu · Greenwell coffee → Volcanoes (dashed = optional green/black sand)',fri:'Fri · rest day — Holualoa + golden-hour photos',sat:'Sat · Fairmont spa → Hāpuna → Merriman’s → Mauna Kea',sun:'Sun · last morning → fly home'};
     var map, layers={}, built=false;
+    function numIcon(color,n){
+      return L.divIcon({className:'lm-num',iconSize:[26,26],iconAnchor:[13,13],
+        html:'<div style="background:'+color+';color:#fff;width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;font:700 13px/1 -apple-system,sans-serif">'+n+'</div>'});
+    }
     function build(){
       map=L.map('leaflet-map',{scrollWheelZoom:false}).setView([19.6,-155.5],9);
       L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
         {attribution:'&copy; OpenStreetMap, &copy; CARTO',maxZoom:18}).addTo(map);
       Object.keys(stops).forEach(function(day){
-        var grp=L.layerGroup(), pts=[];
+        var grp=L.layerGroup(), pts=[], n=0;
         stops[day].forEach(function(s){
-          var ll=[s[0],s[1]]; pts.push(ll);
-          L.circleMarker(ll,{radius:7,color:'#fff',weight:2,fillColor:C[day],fillOpacity:1})
-            .bindTooltip(s[2],{direction:'top'}).bindPopup('<b>'+s[2]+'</b>').addTo(grp);
+          n++; var ll=[s[0],s[1]]; pts.push(ll);
+          L.marker(ll,{icon:numIcon(C[day],n)}).bindTooltip(n+'. '+s[2],{direction:'top'}).bindPopup('<b>'+n+'. '+s[2]+'</b>').addTo(grp);
         });
-        L.polyline(pts,{color:C[day],weight:4,opacity:.85}).addTo(grp);
+        var line = loop[day] ? pts.concat([pts[0]]) : pts;
+        L.polyline(line,{color:C[day],weight:4,opacity:.85}).addTo(grp);
         layers[day]=grp;
+      });
+      // optional beach detour on the volcano day (dashed)
+      L.polyline([[19.5225,-155.9226],GS,BS,[19.4194,-155.2611]],{color:C.thu,weight:3,opacity:.6,dashArray:'6 8'}).addTo(layers.thu);
+      [[GS,'Green sand beach (optional)'],[BS,'Punaluʻu black sand (optional)']].forEach(function(o){
+        L.circleMarker(o[0],{radius:7,color:C.thu,weight:2,dashArray:'3',fillColor:'#fff',fillOpacity:1}).bindTooltip(o[1],{direction:'top'}).bindPopup('<b>'+o[1]+'</b>').addTo(layers.thu);
       });
       built=true;
     }
@@ -568,6 +457,7 @@
       var pts=[];
       var days = day==='all' ? Object.keys(stops) : [day];
       days.forEach(function(d){ layers[d].addTo(map); stops[d].forEach(function(s){pts.push([s[0],s[1]]);}); });
+      if(day==='thu'||day==='all'){ pts.push(GS); pts.push(BS); }
       if(pts.length) map.fitBounds(pts,{padding:[35,35]});
       document.getElementById('lm-legend').textContent=legend[day];
     }
