@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Island Itinerary · Aug 19–23, 2026</title>
+<style>
+  :root{
+    --ink:#1c2733; --muted:#5b6b7a; --line:#e3e8ee; --bg:#f6f8fa; --card:#fff; --accent:#0e7c86;
+    --transit:#3b6fb0; --transit-bg:#eaf1fa;
+    --food:#c2410c; --food-bg:#fdeee5;
+    --activity:#0e7c86; --activity-bg:#e6f4f5;
+    --relax:#2f8f5b; --relax-bg:#e9f6ee;
+    --logi:#6b5ca8; --logi-bg:#efecf8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);
+    background:var(--bg);line-height:1.5;font-size:15px}
+  .wrap{max-width:860px;margin:0 auto;padding:28px 20px 70px}
+  header{border-bottom:3px solid var(--accent);padding-bottom:16px;margin-bottom:18px}
+  h1{font-size:1.7rem;letter-spacing:-.3px}
+  .subhead{color:var(--muted);margin-top:4px;font-size:.95rem}
+  .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{background:#eef4f5;color:var(--accent);border-radius:6px;padding:4px 10px;font-size:.82rem;font-weight:600}
+  .tabs{display:flex;gap:8px;margin-top:18px}
+  .tab-btn{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-bottom:none;font:inherit;
+    font-weight:700;color:var(--muted);padding:10px 20px;border-radius:10px 10px 0 0;cursor:pointer}
+  .tab-btn.active{color:var(--accent);border-color:var(--accent);border-bottom:2px solid var(--card);
+    position:relative;top:1px;background:var(--card)}
+  .tab-panel{display:none} .tab-panel.active{display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin:16px 0 4px;font-size:.82rem}
+  .legend span{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+  .dot{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .d-transit{background:var(--transit)} .d-food{background:var(--food)}
+  .d-activity{background:var(--activity)} .d-relax{background:var(--relax)} .d-logi{background:var(--logi)}
+  .maptip{font-size:.82rem;color:var(--muted);margin-top:4px}
+  h2{font-size:1.05rem;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);
+    margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+  .flightrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .flightrow .leg{font-weight:700;font-size:1.05rem}
+  .flightrow .leg small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+  .flightrow .time{text-align:right;font-variant-numeric:tabular-nums}
+  .flightrow .time b{font-size:1.15rem}
+  .flightrow .time small{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+  .arrow{color:var(--accent);font-weight:700}
+  table.info{width:100%;border-collapse:collapse;font-size:.92rem}
+  table.info td{padding:5px 0;vertical-align:top}
+  table.info td:first-child{color:var(--muted);width:130px;padding-right:12px}
+  .day{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:16px;overflow:hidden}
+  .day-head{background:var(--ink);color:#fff;padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline}
+  .day-head .dow{font-weight:700;letter-spacing:.5px}
+  .day-head .theme{font-size:.85rem;color:#a9c3c7}
+  .sched{width:100%;border-collapse:collapse}
+  .sched tr{border-bottom:1px solid var(--line)}
+  .sched tr:last-child{border-bottom:none}
+  .sched td{padding:9px 10px;vertical-align:top}
+  .sched td.t{width:92px;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.9rem}
+  .sched td.ic{width:30px;text-align:center;font-size:1.1rem}
+  .sched td.a{font-size:.95rem}
+  .sched td.a .note{color:var(--muted);font-size:.85rem;display:block;margin-top:2px}
+  .sched a{color:inherit;text-decoration:underline;text-decoration-color:#9bb0bd;text-underline-offset:2px;font-weight:600}
+  tr.transit td.t{color:var(--transit)} tr.transit{background:var(--transit-bg)}
+  tr.food td.t{color:var(--food)} tr.food{background:var(--food-bg)}
+  tr.activity td.t{color:var(--activity)} tr.activity{background:var(--activity-bg)}
+  tr.relax td.t{color:var(--relax)} tr.relax{background:var(--relax-bg)}
+  tr.logi td.t{color:var(--logi)} tr.logi{background:var(--logi-bg)}
+  .pic{color:#a45; font-weight:600}
+  .drive{color:var(--muted);font-size:.8rem;font-style:italic}
+  table.cost{width:100%;border-collapse:collapse;font-size:.95rem}
+  table.cost th,table.cost td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line)}
+  table.cost th{font-size:.78rem;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+  table.cost td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+  table.cost td.note{color:var(--muted);font-size:.85rem}
+  table.cost tr.tot td{border-top:2px solid var(--accent);border-bottom:none;font-weight:800;font-size:1.05rem;color:var(--accent)}
+  table.cost tr.sub td{background:#f0f6f6;font-weight:700}
+  footer{color:var(--muted);font-size:.82rem;text-align:center;margin-top:30px}
+  @media (max-width:600px){
+    body{font-size:14px}
+    .wrap{padding:20px 14px 60px}
+    h1{font-size:1.4rem}
+    .tabs{gap:4px}
+    .tab-btn{flex:1;text-align:center;padding:10px 6px;font-size:.9rem}
+    .flightrow{align-items:flex-start}
+    .flightrow .time{text-align:left}
+    table.info td:first-child{width:108px;padding-right:8px}
+    .sched td{padding:8px 5px}
+    .sched td.t{width:66px;font-size:.78rem;padding-right:2px}
+    .sched td.ic{width:22px;font-size:1rem;padding-left:2px;padding-right:2px}
+    .sched td.a{font-size:.9rem}
+    .sched a{word-break:break-word}
+    table.cost td,table.cost th{padding:8px 6px}
+    table.cost td.note{font-size:.78rem}
+    .day-head{flex-wrap:wrap;gap:2px}
+    .day-head .theme{flex-basis:100%}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Olga's Bachelorette Trip</h1>
+  <div class="subhead">Big Island, Hawaiʻi · Wednesday, Aug 19 – Sunday, Aug 23, 2026 · Party of 3</div>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="itinerary">📆 Itinerary</button>
+    <button class="tab-btn" data-tab="costs">💸 Costs</button>
+    <button class="tab-btn" data-tab="extras">✨ Extras</button>
+    <button class="tab-btn" data-tab="map">🗺️ Map</button>
+  </div>
+</header>
+
+<!-- ============ ITINERARY TAB ============ -->
+<section id="itinerary" class="tab-panel active">
+
+<div class="legend">
+  <span><i class="dot d-transit"></i>Transit</span>
+  <span><i class="dot d-food"></i>Food</span>
+  <span><i class="dot d-activity"></i>Activity</span>
+  <span><i class="dot d-relax"></i>Relax</span>
+  <span><i class="dot d-logi"></i>Logistics</span>
+</div>
+<div class="maptip">📍 Tap any underlined place name to open it in Google Maps.</div>
+
+<h2>Flights</h2>
+<div class="card">
+  <div class="flightrow" style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px">
+    <div class="leg">SFO <span class="arrow">→</span> KOA<small>Wed, Aug 19 · United · nonstop</small></div>
+    <div class="time"><b>10:15a → 12:48p</b><small>Sofia (from SF)</small></div>
+  </div>
+  <div class="flightrow" style="border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px">
+    <div class="leg">HNL <span class="arrow">→</span> KOA<small>Wed, Aug 19 · Alaska · nonstop (0h47m)</small></div>
+    <div class="time"><b>10:59a → 11:46a</b><small>Olga, Cris, TBD (from Honolulu)</small></div>
+  </div>
+  <div class="flightrow">
+    <div class="leg">KOA <span class="arrow">→</span> SFO<small>Sun, Aug 23 · Alaska · nonstop (5h 08m)</small></div>
+    <div class="time"><b>3:51p → 11:59p</b><small>Everyone home to SFO</small></div>
+  </div>
+</div>
+
+<h2>Lodging</h2>
+<div class="card">
+  <table class="info">
+    <tr><td>Home</td><td><b>Kona House</b> — Ocean View, 3BR / 2BA, hillside above Kailua-Kona</td></tr>
+    <tr><td>Beds</td><td>2 king + 1 queen</td></tr>
+    <tr><td>Check-in / out</td><td>After 4:00 PM Wed Aug 19 · before 11:00 AM Sun Aug 23</td></tr>
+    <tr><td>Address</td><td><em>Paste after booking</em> (then this becomes your "home" pin).</td></tr>
+    <tr><td>Grocery + poke</td><td><a href="https://www.google.com/maps/search/?api=1&query=Foodland+Crossroads+Shopping+Center+Kailua-Kona" target="_blank" rel="noopener"><b>Foodland</b></a> — Crossroads Shopping Center, 75-1027 Henry St, Kailua-Kona (famous poke bar).</td></tr>
+  </table>
+</div>
+
+<!-- DAY 1 -->
+<div class="day">
+  <div class="day-head"><span class="dow">WED · Aug 19</span><span class="theme">Arrive · cacao · manta rays</span></div>
+  <table class="sched">
+    <tr class="transit"><td class="t">11:46 AM</td><td class="ic">✈️</td><td class="a"><b>Olga, Cris &amp; TBD</b> land at <a href="https://www.google.com/maps/search/?api=1&query=Kona+International+Airport" target="_blank" rel="noopener">KOA</a> (Alaska from Honolulu).</td></tr>
+    <tr class="transit"><td class="t">12:48 PM</td><td class="ic">✈️</td><td class="a"><b>Sofia</b> lands at <a href="https://www.google.com/maps/search/?api=1&query=Kona+International+Airport" target="_blank" rel="noopener">KOA</a> (United from SF). Everyone meets at baggage claim.</td></tr>
+    <tr class="transit"><td class="t">1:15 PM</td><td class="ic">🚗</td><td class="a">Pick up the rental car <b>at KOA</b>; drive to Kona town. <span class="drive">KOA → Kailua-Kona ~15 min</span></td></tr>
+    <tr class="food"><td class="t">1:40 PM</td><td class="ic">🐟</td><td class="a"><a href="https://www.google.com/maps/search/?api=1&query=Foodland+Crossroads+Shopping+Center+Kailua-Kona" target="_blank" rel="noopener"><b>Foodland</b></a> — grab poke to-go + a few groceries.</td></tr>
+    <tr class="activity"><td class="t">3:00 PM</td><td class="ic">🍫</td><td class="a"><b>Cacao bean-to-bar tour</b> — <a href="https://www.google.com/maps/search/?api=1&query=Hale+Cocoa+Kealakekua" target="_blank" rel="noopener">Hale Cocoa</a> (Kealakekua): crack the pods, roast + hand-molding, 5–7 chocolate tasting. Small groups, well-reviewed. <span class="drive">Foodland → Hale Cocoa ~35 min</span><span class="note">Runs Wed–Sat — book the 3 PM slot.</span></td></tr>
+    <tr class="logi"><td class="t">5:15 PM</td><td class="ic">🏡</td><td class="a">Check in to <b>Kona House</b>, unpack, A/C on, sunset on the lanai. <span class="drive">Kealakekua → Kona House ~35 min</span></td></tr>
+    <tr class="food"><td class="t">6:15 PM</td><td class="ic">🍽️</td><td class="a">Quick dinner near Keauhou. <span class="drive">house → Keauhou ~15 min</span></td></tr>
+    <tr class="activity"><td class="t">7:45 PM</td><td class="ic">🐠</td><td class="a"><b>Manta ray night snorkel</b> (<a href="https://www.google.com/maps/search/?api=1&query=Keauhou+Bay+Kailua-Kona" target="_blank" rel="noopener">Keauhou Bay</a>). <span class="note">Tour ~8:00–10:00 PM. A big day 1 after the flight — but you'll be fresh for the rest of the week.</span></td></tr>
+    <tr class="transit"><td class="t">10:30 PM</td><td class="ic">🚗</td><td class="a">Drive back to the house. <span class="drive">~15 min</span></td></tr>
+  </table>
+</div>
+
+<!-- DAY 2 -->
+<div class="day">
+  <div class="day-head"><span class="dow">THU · Aug 20</span><span class="theme">Volcanoes · lava glow</span></div>
+  <table class="sched">
+    <tr class="relax"><td class="t">10:00 AM</td><td class="ic">☕</td><td class="a">Wake, coffee.</td></tr>
+    <tr class="food"><td class="t">10:20 AM</td><td class="ic">🥐</td><td class="a">Grab-and-go breakfast; pack: water, warm layers, closed shoes, rain jacket.</td></tr>
+    <tr class="transit"><td class="t">10:45 AM</td><td class="ic">🚗</td><td class="a">Drive south on Hwy 11 toward <a href="https://www.google.com/maps/search/?api=1&query=Hawaii+Volcanoes+National+Park" target="_blank" rel="noopener">Volcanoes NP</a>. <span class="drive">~2 hr 15 min total</span></td></tr>
+    <tr class="activity"><td class="t">11:20 AM</td><td class="ic">☕</td><td class="a"><b>Coffee stop — <a href="https://www.google.com/maps/search/?api=1&query=Greenwell+Farms+Kealakekua" target="_blank" rel="noopener">Greenwell Farms</a></b> (Kealakekua): free, award-winning seed-to-cup tour, ~45 min, right on the route. <span class="note">The island's best-reviewed coffee tour — and it breaks up the drive.</span></td></tr>
+    <tr class="transit"><td class="t">12:05 PM</td><td class="ic">🚗</td><td class="a">Continue to the park. <span class="drive">~1 hr 20 min</span><span class="note">Optional detours off Hwy 11: <a href="https://www.google.com/maps/search/?api=1&query=Punaluu+Black+Sand+Beach" target="_blank" rel="noopener">Punaluʻu Black Sand Beach</a> + turtles (~30 min) · <a href="https://www.google.com/maps/search/?api=1&query=Papakolea+Green+Sand+Beach" target="_blank" rel="noopener">Papakōlea Green Sand Beach</a> at South Point (15-min detour + 2.5-mi hike or 4×4 shuttle — adds ~3 hr; only if you want an epic day).</span></td></tr>
+    <tr class="food"><td class="t">1:30 PM</td><td class="ic">🍽️</td><td class="a">Late lunch at <a href="https://www.google.com/maps/search/?api=1&query=Volcano+House+Hawaii+Volcanoes+National+Park" target="_blank" rel="noopener"><span class="pic">Volcano House</span></a> — crater-rim dining room, or a picnic.</td></tr>
+    <tr class="activity"><td class="t">2:15 PM</td><td class="ic">🌋</td><td class="a"><b>Crater Rim</b>: steam vents, Kīlauea overlooks + <a href="https://www.google.com/maps/search/?api=1&query=Nahuku+Thurston+Lava+Tube" target="_blank" rel="noopener">Nāhuku Lava Tube</a>.<span class="note">Check eruption status on USGS/NPS before you leave home.</span></td></tr>
+    <tr class="activity"><td class="t">4:00 PM</td><td class="ic">🛣️</td><td class="a"><a href="https://www.google.com/maps/search/?api=1&query=Chain+of+Craters+Road" target="_blank" rel="noopener"><b>Chain of Craters Road</b></a> — petroglyphs + Hōlei Sea Arch.</td></tr>
+    <tr class="food"><td class="t">6:15 PM</td><td class="ic">🍽️</td><td class="a">Dinner in <a href="https://www.google.com/maps/search/?api=1&query=Volcano+Village+Hawaii" target="_blank" rel="noopener">Volcano Village</a> (Kīlauea Lodge / Ohelo Café). <span class="note">Eat + fuel up here — almost nothing is open on the late drive back.</span></td></tr>
+    <tr class="activity"><td class="t">7:15 PM</td><td class="ic">🔥</td><td class="a"><b>Lava glow after dark</b> at the <a href="https://www.google.com/maps/search/?api=1&query=Uekahuna+overlook+Kilauea" target="_blank" rel="noopener">Uēkahuna overlook</a> — <b>may or may not be visible</b> (Kīlauea erupts in bursts). If it's a quiet night, don't wait around.</td></tr>
+    <tr class="transit"><td class="t">8:15 PM</td><td class="ic">🚗</td><td class="a">Drive back to Kona. <span class="drive">~2 hr 15 min</span></td></tr>
+    <tr class="transit"><td class="t">10:30 PM</td><td class="ic">🏡</td><td class="a">Home.</td></tr>
+  </table>
+</div>
+
+<!-- DAY 3 -->
+<div class="day">
+  <div class="day-head"><span class="dow">FRI · Aug 21</span><span class="theme">Rest day · art village · golden-hour photos</span></div>
+  <table class="sched">
+    <tr class="relax"><td class="t">10:00 AM</td><td class="ic">☕</td><td class="a">Slow morning, coffee on the lanai.</td></tr>
+    <tr class="food"><td class="t">10:45 AM</td><td class="ic">🍓</td><td class="a">Brunch: <a href="https://www.google.com/maps/search/?api=1&query=Daylight+Mind+Coffee+Kailua-Kona" target="_blank" rel="noopener"><span class="pic">Daylight Mind</span></a> or <a href="https://www.google.com/maps/search/?api=1&query=Basik+Acai+Kailua-Kona" target="_blank" rel="noopener"><span class="pic">Basik Açaí</span></a>. <span class="drive">house → town ~15 min</span></td></tr>
+    <tr class="food"><td class="t">12:00 PM</td><td class="ic">🥭</td><td class="a"><a href="https://www.google.com/maps/search/?api=1&query=Kona+Farmers+Market+Alii+Drive" target="_blank" rel="noopener"><b>Kona Farmers Market</b></a> (Aliʻi Dr) — fruit, coffee, crafts.</td></tr>
+    <tr class="activity"><td class="t">12:45 PM</td><td class="ic">🎨</td><td class="a">Wander <a href="https://www.google.com/maps/search/?api=1&query=Holualoa+Village+Hawaii" target="_blank" rel="noopener">Holualoa art village</a> — galleries, a glassblowing studio, coffee &amp; chocolate shops + a bite. <span class="drive">~10 min up the hill</span></td></tr>
+    <tr class="relax"><td class="t">2:15 PM</td><td class="ic">🏖️</td><td class="a">Quick beach or pool chill back down at <a href="https://www.google.com/maps/search/?api=1&query=Magic+Sands+Beach+Kailua-Kona" target="_blank" rel="noopener">Magic Sands</a> or the house.</td></tr>
+    <tr class="activity"><td class="t">5:30 PM</td><td class="ic">📸</td><td class="a"><b>Golden-hour photoshoot</b> with the photographer at <a href="https://www.google.com/maps/search/?api=1&query=Magic+Sands+Beach+Kailua-Kona" target="_blank" rel="noopener">Magic Sands</a> / Kahaluʻu — soft light in the hour before the 6:55 sunset.</td></tr>
+    <tr class="food"><td class="t">7:00 PM</td><td class="ic">🍽️</td><td class="a">Relaxed dinner on <a href="https://www.google.com/maps/search/?api=1&query=Alii+Drive+Kailua-Kona" target="_blank" rel="noopener">Aliʻi Drive</a>.</td></tr>
+  </table>
+</div>
+
+<!-- DAY 4 -->
+<div class="day">
+  <div class="day-head"><span class="dow">SAT · Aug 22</span><span class="theme">Fairmont spa · Hāpuna · Mauna Kea</span></div>
+  <table class="sched">
+    <tr class="relax"><td class="t">10:00 AM</td><td class="ic">☕</td><td class="a">Slow morning, coffee on the lanai.</td></tr>
+    <tr class="transit"><td class="t">10:45 AM</td><td class="ic">🚗</td><td class="a">Drive north to the Kohala coast. <span class="drive">house → Kohala ~40 min</span></td></tr>
+    <tr class="relax"><td class="t">11:30 AM</td><td class="ic">🧖‍♀️</td><td class="a"><b>Spa — <a href="https://www.google.com/maps/search/?api=1&query=Fairmont+Orchid+Spa+Without+Walls" target="_blank" rel="noopener">Fairmont "Spa Without Walls"</a></b>: lomilomi + māmaki volcanic mud in a private <b>oceanfront hut</b> (~2 hr).</td></tr>
+    <tr class="activity"><td class="t">1:45 PM</td><td class="ic">🏖️</td><td class="a"><b><a href="https://www.google.com/maps/search/?api=1&query=Hapuna+Beach+State+Recreation+Area" target="_blank" rel="noopener">Hāpuna Beach</a></b> (5 min away) — swim + lounge.</td></tr>
+    <tr class="food"><td class="t">3:40 PM</td><td class="ic">🍽️</td><td class="a">Afternoon lunch special at <a href="https://www.google.com/maps/search/?api=1&query=Merriman's+Waimea+Big+Island" target="_blank" rel="noopener"><span class="pic">Merriman's</span></a> (Waimea). <span class="drive">Hāpuna → Waimea ~25 min</span></td></tr>
+    <tr class="transit"><td class="t">4:45 PM</td><td class="ic">🚗</td><td class="a">Drive to <a href="https://www.google.com/maps/search/?api=1&query=Mauna+Kea+Visitor+Information+Station" target="_blank" rel="noopener"><b>Mauna Kea</b> Visitor Station</a> (9,200 ft) via Saddle Road. <span class="drive">Waimea → VIS ~50 min</span><span class="note">Watch for the wild goats along Saddle Road.</span></td></tr>
+    <tr class="activity"><td class="t">5:30 PM</td><td class="ic">🏔️</td><td class="a">Arrive VIS — acclimatize 30+ min.<span class="note">Warmest layers, pants, closed shoes — near freezing up here. Stargazing is at the Visitor Station (no summit without 4WD; access often restricted).</span></td></tr>
+    <tr class="activity"><td class="t">6:45 PM</td><td class="ic">🌅</td><td class="a">Sunset above the clouds.</td></tr>
+    <tr class="activity"><td class="t">7:30 PM</td><td class="ic">🔭</td><td class="a"><b>Stargazing</b> — one of the darkest skies on Earth.</td></tr>
+    <tr class="transit"><td class="t">9:30 PM</td><td class="ic">🚗</td><td class="a">Drive back to Kona. <span class="drive">~1 hr 30 min</span></td></tr>
+    <tr class="transit"><td class="t">11:00 PM</td><td class="ic">🏡</td><td class="a">Home.</td></tr>
+  </table>
+</div>
+
+<!-- DAY 5 -->
+<div class="day">
+  <div class="day-head"><span class="dow">SUN · Aug 23</span><span class="theme">Last morning → fly home to SFO</span></div>
+  <table class="sched">
+    <tr class="logi"><td class="t">9:30 AM</td><td class="ic">🧳</td><td class="a">Pack + last coffee (checkout 11 AM; earlier flight today).</td></tr>
+    <tr class="food"><td class="t">10:00 AM</td><td class="ic">☕</td><td class="a">Breakfast at the house.</td></tr>
+    <tr class="logi"><td class="t">11:00 AM</td><td class="ic">🏡</td><td class="a"><b>Check out of Kona House.</b> Bags in the car.</td></tr>
+    <tr class="relax"><td class="t">11:15 AM</td><td class="ic">🏖️</td><td class="a">Last beach stroll / swim near Kona, or coffee + souvenirs on <a href="https://www.google.com/maps/search/?api=1&query=Alii+Drive+Kailua-Kona" target="_blank" rel="noopener">Aliʻi Drive</a>.</td></tr>
+    <tr class="food"><td class="t">12:30 PM</td><td class="ic">🐟</td><td class="a">Quick lunch + grab <b>Foodland poke</b> for the plane.</td></tr>
+    <tr class="transit"><td class="t">2:20 PM</td><td class="ic">🚗</td><td class="a">Return rental car at <a href="https://www.google.com/maps/search/?api=1&query=Kona+International+Airport" target="_blank" rel="noopener">KOA</a> — return lot is right at the airport. <span class="drive">town → KOA ~20 min</span></td></tr>
+    <tr class="transit"><td class="t">2:40 PM</td><td class="ic">🛄</td><td class="a">Through security — ~1 hr is plenty at little open-air KOA.</td></tr>
+    <tr class="transit"><td class="t">3:51 PM</td><td class="ic">✈️</td><td class="a"><b>KOA → SFO</b> (Alaska). Land SFO 11:59 PM. Home. 🏠</td></tr>
+  </table>
+</div>
+
+<h2>Quick logistics</h2>
+<div class="card">
+  <table class="info">
+    <tr><td>Sunscreen</td><td>Reef-safe (mineral) only — required by Hawaiʻi law.</td></tr>
+    <tr><td>Late nights</td><td>Wed (manta), Thu (volcano), Sat (Mauna Kea) — with <b>Fri as a full rest day</b> in between.</td></tr>
+    <tr><td>Big drive days</td><td>Thu = Greenwell + Volcanoes (~4.5 hr round trip). Sat = Kohala (spa + Hāpuna) → Mauna Kea (ends ~11 PM).</td></tr>
+    <tr><td>Layers</td><td>Essential for Volcanoes after dark and Mauna Kea (freezing at 9,200 ft).</td></tr>
+    <tr><td>Reserve ahead</td><td>Manta rays (Wed), cacao (Wed), Fairmont spa (Sat), photographer (Fri).</td></tr>
+  </table>
+</div>
+
+</section>
+
+<!-- ============ COSTS TAB ============ -->
+<section id="costs" class="tab-panel">
+  <h2>Estimated cost — per person</h2>
+  <div class="card">
+    <table class="cost">
+      <thead><tr><th>Item</th><th style="text-align:right">Per person</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Flights — SFO round trip</td><td class="n">$380</td><td class="note">≈ from the fares you found (United + Alaska)</td></tr>
+        <tr><td>Airbnb — Kona House, 4 nts</td><td class="n">$500</td><td class="note">$1,500 total ÷ 3</td></tr>
+        <tr><td>Rental car + gas</td><td class="n">$185</td><td class="note">~$450 car + gas, ÷ 3</td></tr>
+        <tr><td>Manta ray night snorkel</td><td class="n">$140</td><td class="note">small-boat Kona operator</td></tr>
+        <tr><td>Spa — Fairmont oceanfront hut</td><td class="n">$300</td><td class="note">lomilomi + mud, Saturday</td></tr>
+        <tr><td>Photographer — golden-hour session</td><td class="n">$135</td><td class="note">~$400 mini-session ÷ 3</td></tr>
+        <tr><td>Cacao bean-to-bar tour</td><td class="n">$45</td><td class="note">Hale Cocoa</td></tr>
+        <tr><td>Coffee farm tour</td><td class="n">$0</td><td class="note">Greenwell is free (Thu, on the volcano drive)</td></tr>
+        <tr><td>Mauna Kea stargazing</td><td class="n">$0</td><td class="note">self-drive (gas only); guided ≈ $250</td></tr>
+        <tr><td>Volcanoes NP entry</td><td class="n">$10</td><td class="note">$30 / vehicle ÷ 3</td></tr>
+        <tr><td>Food & drinks (4 days)</td><td class="n">$340</td><td class="note">casual + a few nicer dinners</td></tr>
+        <tr><td>Market / souvenirs / tips</td><td class="n">$80</td><td class="note">buffer</td></tr>
+        <tr class="tot"><td>Per person</td><td class="n">≈ $2,140</td><td></td></tr>
+        <tr class="sub"><td>All three (× 3)</td><td class="n">≈ $6,420</td><td class="note">shared costs split evenly</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <b>Biggest levers</b>
+    <table class="info" style="margin-top:8px">
+      <tr><td>Swap Fairmont for an in-town spa</td><td>−$130 / person</td></tr>
+      <tr><td>Add a sunset / snorkel catamaran</td><td>+$120–160 / person</td></tr>
+      <tr><td>Guided Mauna Kea</td><td>+$250 / person (vs self-drive)</td></tr>
+      <tr><td>Cook more at the house</td><td>−$100–150 / person on food</td></tr>
+    </table>
+    <p class="note" style="margin-top:10px">Estimates in USD, mid-range. Flight figures approximated from the € fares in your screenshots — confirm at booking.</p>
+  </div>
+</section>
+
+<!-- ============ EXTRAS TAB ============ -->
+<section id="extras" class="tab-panel">
+  <style>
+    .eat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+    .eat-btn{border:1.5px solid var(--line);background:#fff;color:var(--muted);font:inherit;font-weight:700;
+      font-size:.9rem;padding:7px 14px;border-radius:20px;cursor:pointer}
+    .eat-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .eat-panel{display:none} .eat-panel.active{display:block}
+    .fire{color:#c2410c;font-weight:700}
+  </style>
+
+  <h2>Classic Big Island — not on our plan</h2>
+  <p class="note" style="margin-bottom:10px">The iconic stuff we're skipping this trip — <span class="fire">🔥</span> = the ones that blow up on forums &amp; TikTok.</p>
+  <div class="card">
+    <table class="info">
+      <tr><td>Waipiʻo Valley 🔥</td><td><a href="https://www.google.com/maps/search/?api=1&query=Waipio+Valley+Lookout" target="_blank" rel="noopener">Lookout</a> over the cliff-ringed "Valley of the Kings" — one of the most photographed views on the island (Hamakua coast, north).</td></tr>
+      <tr><td>Pololū Valley</td><td><a href="https://www.google.com/maps/search/?api=1&query=Pololu+Valley+Lookout" target="_blank" rel="noopener">Lookout</a> + short hike down to a black-sand cove (north tip of Kohala).</td></tr>
+      <tr><td>Kealakekua / Two Step 🔥</td><td><a href="https://www.google.com/maps/search/?api=1&query=Two+Step+Honaunau+snorkeling" target="_blank" rel="noopener">The island's best snorkeling</a> — clear coral, spinner dolphins, Captain Cook monument.</td></tr>
+      <tr><td>Place of Refuge</td><td><a href="https://www.google.com/maps/search/?api=1&query=Puuhonua+o+Honaunau+National+Historical+Park" target="_blank" rel="noopener">Puʻuhonua o Hōnaunau</a> — sacred restored sanctuary + kiʻi on the water (next to Two Step).</td></tr>
+      <tr><td>Kīlauea Iki hike</td><td><a href="https://www.google.com/maps/search/?api=1&query=Kilauea+Iki+Trail" target="_blank" rel="noopener">Walk across a solidified crater floor</a> — the volcano's best hike (needs more park time).</td></tr>
+      <tr><td>Kua Bay 🔥</td><td><a href="https://www.google.com/maps/search/?api=1&query=Kua+Bay+Manini+owali+Beach" target="_blank" rel="noopener">Kua Bay</a> / <a href="https://www.google.com/maps/search/?api=1&query=Makalawena+Beach" target="_blank" rel="noopener">Makalawena</a> — postcard white-sand beaches near Kona.</td></tr>
+      <tr><td>South Point 🔥</td><td><a href="https://www.google.com/maps/search/?api=1&query=Ka+Lae+South+Point" target="_blank" rel="noopener">Ka Lae</a> — the southernmost point in the US, with a (terrifying) cliff jump.</td></tr>
+      <tr><td>Green + black sand</td><td><a href="https://www.google.com/maps/search/?api=1&query=Papakolea+Green+Sand+Beach" target="_blank" rel="noopener">Papakōlea green sand</a> &amp; <a href="https://www.google.com/maps/search/?api=1&query=Punaluu+Black+Sand+Beach" target="_blank" rel="noopener">Punaluʻu black sand</a> — optional far-south detours (also on your Map tab).</td></tr>
+      <tr><td>Catamaran sail</td><td>Sunset or snorkel cruise (Fair Wind, Keauhou) — relaxed time on the water.</td></tr>
+    </table>
+  </div>
+
+  <h2>Also nearby (Kona side)</h2>
+  <div class="card">
+    <table class="info">
+      <tr><td>Historic Kona</td><td><a href="https://www.google.com/maps/search/?api=1&query=Hulihee+Palace+Kailua-Kona" target="_blank" rel="noopener">Huliheʻe Palace</a> + <a href="https://www.google.com/maps/search/?api=1&query=Mokuaikaua+Church+Kailua-Kona" target="_blank" rel="noopener">Mokuaikaua Church</a> on Aliʻi Drive.</td></tr>
+      <tr><td>Kaloko-Honokōhau</td><td><a href="https://www.google.com/maps/search/?api=1&query=Kaloko-Honokohau+National+Historical+Park" target="_blank" rel="noopener">National Historical Park</a> — easy walk, ancient fishponds, sea turtles (near airport).</td></tr>
+      <tr><td>Seahorse farm</td><td><a href="https://www.google.com/maps/search/?api=1&query=Ocean+Rider+Seahorse+Farm+Kona" target="_blank" rel="noopener">Ocean Rider</a> — quirky guided tour; hold seahorses.</td></tr>
+      <tr><td>Kona Cloud Forest</td><td><a href="https://www.google.com/maps/search/?api=1&query=Kona+Cloud+Forest+Sanctuary" target="_blank" rel="noopener">Misty cloud-forest walk</a> up in the Holualoa hills.</td></tr>
+    </table>
+  </div>
+
+  <h2>Eats</h2>
+  <div class="eat-tabs">
+    <button class="eat-btn active" data-eat="coffee">☕ Coffee</button>
+    <button class="eat-btn" data-eat="cheap">🍙 Local &amp; cheap</button>
+    <button class="eat-btn" data-eat="sit">🍽️ Sit-down</button>
+    <button class="eat-btn" data-eat="sweet">🍧 Sweets</button>
+  </div>
+  <div class="card">
+    <div class="eat-panel active" id="eat-coffee">
+      <table class="info">
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Heavenly+Hawaiian+Kona+Coffee+Farm" target="_blank" rel="noopener">Heavenly Hawaiian</a></td><td>Holualoa — tour + tasting on the lānai, ocean views (~$30).</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Hula+Daddy+Kona+Coffee" target="_blank" rel="noopener">Hula Daddy</a></td><td>The most-awarded farm; orchard + roasting room ($35).</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Mountain+Thunder+Coffee+Kona" target="_blank" rel="noopener">Mountain Thunder</a></td><td>Free tour, unlimited little cups, up in the cloud forest.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Daylight+Mind+Coffee+Kailua-Kona" target="_blank" rel="noopener">Daylight Mind</a></td><td>Oceanfront café + brunch in town.</td></tr>
+      </table>
+    </div>
+    <div class="eat-panel" id="eat-cheap">
+      <table class="info">
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Da+Poke+Shack+Kailua-Kona" target="_blank" rel="noopener">Da Poke Shack</a> 🔥</td><td>Kona — the famous poke; expect a line.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Umekes+Fish+Market+Kailua-Kona" target="_blank" rel="noopener">Umekes</a> / Foodland</td><td>Also excellent poke bowls (Foodland's is a local staple).</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Super+J's+Hawaiian+Food+Captain+Cook" target="_blank" rel="noopener">Super J's</a></td><td>Authentic Hawaiian plate, South Kona — costs next to nothing.</td></tr>
+        <tr><td>Randy's / GJ's</td><td>Huli huli chicken — 4× a Costco bird, 4× better.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Minit+Stop+Big+Island" target="_blank" rel="noopener">Minit Stop</a></td><td>Legendary fried chicken (many locations).</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Teshima's+Restaurant+Honalo" target="_blank" rel="noopener">Teshima's</a> / Matsuyama</td><td>Bento + Japanese comfort food.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Manago+Hotel+Captain+Cook" target="_blank" rel="noopener">Manago Hotel</a></td><td>Famous pork chops (open only a few days/week — check).</td></tr>
+        <tr><td>7-Eleven</td><td>Musubi + pork hash — yes really, a legit cheap local snack.</td></tr>
+      </table>
+    </div>
+    <div class="eat-panel" id="eat-sit">
+      <table class="info">
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Merriman's+Waimea+Big+Island" target="_blank" rel="noopener">Merriman's</a></td><td>Waimea — farm-to-table icon (already on your Sat).</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=CanoeHouse+Mauna+Lani" target="_blank" rel="noopener">CanoeHouse</a></td><td>Mauna Lani — oceanfront fine dining, sunset splurge.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Huggo's+on+the+Rocks+Kailua-Kona" target="_blank" rel="noopener">Huggo's on the Rocks</a></td><td>Kona — right on the water, casual + lively.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Jackie+Rey's+Ohana+Grill+Kailua-Kona" target="_blank" rel="noopener">Jackie Rey's</a></td><td>Kona — reliable local favorite, good for a group.</td></tr>
+        <tr><td>Shaka Tacos</td><td>Now with Molokaʻi venison.</td></tr>
+        <tr><td>Dizzy Pita / Ippy's BBQ</td><td>Waimea — huge portions, low prices; football-sized gyro.</td></tr>
+      </table>
+    </div>
+    <div class="eat-panel" id="eat-sweet">
+      <table class="info">
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Punaluu+Bake+Shop+Naalehu" target="_blank" rel="noopener">Punaluʻu Bake Shop</a> 🔥</td><td>Malasadas + sweetbread; southernmost bakery in the US.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Tex+Drive+In+Honokaa" target="_blank" rel="noopener">Tex Drive-In</a> 🔥</td><td>Honokaʻa — malasadas piped with guava / lilikoʻi cream to order.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Basik+Acai+Kailua-Kona" target="_blank" rel="noopener">Basik Açaí</a> 🔥</td><td>The photogenic açaí bowls in Kona.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Scandinavian+Shave+Ice+Kailua-Kona" target="_blank" rel="noopener">Scandinavian / One Aloha</a></td><td>Shave ice on Aliʻi Drive.</td></tr>
+        <tr><td><a href="https://www.google.com/maps/search/?api=1&query=Big+Island+Candies+Hilo" target="_blank" rel="noopener">Big Island Candies</a></td><td>Hilo — famous mac-nut shortbread (great souvenirs).</td></tr>
+        <tr><td>Donkey Balls</td><td>Kitschy candy factory, free samples.</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h2 style="color:#b23b2e">Swap option · a day in Hilo (east side)</h2>
+  <div class="card" style="border-left:5px solid #c0392b;background:#fdf4f2">
+    <p class="note" style="margin-bottom:10px;color:#8a3a30">Not on the plan — the lush, rainy east side. It's ~1.5–2 hr each way via Saddle Road, so it would <b>replace a full day</b> (easiest swap: the volcano day, since both are east). How a Hilo day could flow:</p>
+    <table class="info">
+      <tr><td>Get there</td><td>Drive via <a href="https://www.google.com/maps/search/?api=1&query=Saddle+Road+Hawaii" target="_blank" rel="noopener">Saddle Road</a> (~1.5–2 hr), or the scenic Hamakua coast past <a href="https://www.google.com/maps/search/?api=1&query=Waipio+Valley+Lookout" target="_blank" rel="noopener">Waipiʻo</a> + <a href="https://www.google.com/maps/search/?api=1&query=Tex+Drive+In+Honokaa" target="_blank" rel="noopener">Tex Drive-In</a> malasadas.</td></tr>
+      <tr><td>🌊 Falls</td><td><a href="https://www.google.com/maps/search/?api=1&query=Akaka+Falls+State+Park" target="_blank" rel="noopener">Akaka Falls</a> (442-ft loop) + <a href="https://www.google.com/maps/search/?api=1&query=Rainbow+Falls+Hilo" target="_blank" rel="noopener">Rainbow Falls</a> right in town.</td></tr>
+      <tr><td>🌺 Gardens</td><td><a href="https://www.google.com/maps/search/?api=1&query=Hawaii+Tropical+Bioreserve+Garden" target="_blank" rel="noopener">Hawaiʻi Tropical Botanical Garden</a> (Onomea Bay) + <a href="https://www.google.com/maps/search/?api=1&query=Liliuokalani+Gardens+Hilo" target="_blank" rel="noopener">Liliʻuokalani Gardens</a> &amp; Coconut Island.</td></tr>
+      <tr><td>🕳️ Caves</td><td><a href="https://www.google.com/maps/search/?api=1&query=Kaumana+Caves+Hilo" target="_blank" rel="noopener">Kaumana Caves</a> — walk into a lava tube.</td></tr>
+      <tr><td>🍽️ Eats</td><td><a href="https://www.google.com/maps/search/?api=1&query=Suisan+Fish+Market+Hilo" target="_blank" rel="noopener">Suisan</a> poke at the gardens · Grand Naniloa short-rib kimchi loco moco · Hawaiian Style Cafe haupia waffle · <a href="https://www.google.com/maps/search/?api=1&query=Big+Island+Candies+Hilo" target="_blank" rel="noopener">Big Island Candies</a> souvenirs.</td></tr>
+    </table>
+  </div>
+
+  <script>
+  (function(){
+    document.querySelectorAll('.eat-btn').forEach(function(b){
+      b.addEventListener('click', function(){
+        document.querySelectorAll('.eat-btn').forEach(function(x){x.classList.remove('active');});
+        document.querySelectorAll('.eat-panel').forEach(function(p){p.classList.remove('active');});
+        b.classList.add('active');
+        document.getElementById('eat-'+b.dataset.eat).classList.add('active');
+      });
+    });
+  })();
+  </script>
+</section>
+
+<!-- ============ MAP TAB ============ -->
+<section id="map" class="tab-panel">
+  <style>
+    .day-picker{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 14px}
+    .mk-btn{border:2px solid var(--c);color:var(--c);background:#fff;font:inherit;font-weight:700;
+      padding:8px 16px;border-radius:22px;cursor:pointer;transition:.15s}
+    .mk-btn.active{background:var(--c);color:#fff}
+    .map-wrap{background:linear-gradient(180deg,#e0f2f5,#c8e6ee);border:1px solid var(--line);
+      border-radius:16px;overflow:hidden}
+    .map-wrap svg{display:block;width:100%;height:auto}
+    .mk-island{stroke:#cdae7a;stroke-width:2.5}
+    .mk-dot{fill:#243542;stroke:#fff;stroke-width:2;transition:r .35s ease, fill .35s ease}
+    .mk-off{fill:#a7b6c2;stroke:#fff;stroke-width:1.5}
+    .mk-star{fill:#c2410c;stroke:#fff;stroke-width:1.5}
+    .mk-label{font-size:15px;fill:#33414d;font-weight:700;font-family:inherit}
+    .mk-sub{font-size:12.5px;fill:#7a8794;font-family:inherit}
+    .route{fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.28))}
+    #mk-legend{margin-top:12px;font-weight:600;color:var(--ink);min-height:22px}
+  </style>
+  <h2>Route map</h2>
+  <div class="day-picker">
+    <button class="mk-btn active" data-day="wed" style="--c:#ff6f61">Wed</button>
+    <button class="mk-btn" data-day="thu" style="--c:#e2571f">Thu</button>
+    <button class="mk-btn" data-day="fri" style="--c:#2f8f5b">Fri</button>
+    <button class="mk-btn" data-day="sat" style="--c:#0e7c86">Sat</button>
+    <button class="mk-btn" data-day="sun" style="--c:#6b5ca8">Sun</button>
+  </div>
+  <div class="map-wrap">
+    <svg viewBox="0 0 760 660" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Big Island route map">
+      <defs>
+        <radialGradient id="mk-sand" cx="42%" cy="36%" r="78%">
+          <stop offset="0%" stop-color="#faf0d6"/><stop offset="100%" stop-color="#e6cf9f"/>
+        </radialGradient>
+        <filter id="mk-shadow" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#2f5a63" flood-opacity="0.30"/>
+        </filter>
+      </defs>
+      <polygon points="188,90 288,120 365,159 470,240 529,288 605,325 650,360 600,408 560,430 470,472 352,501 300,552 274,585 215,500 170,378 140,318 118,285 150,222 214,192" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="11" style="filter:blur(4px)"/>
+      <polygon class="mk-island" points="188,90 288,120 365,159 470,240 529,288 605,325 650,360 600,408 560,430 470,472 352,501 300,552 274,585 215,500 170,378 140,318 118,285 150,222 214,192" fill="url(#mk-sand)" filter="url(#mk-shadow)"/>
+      <!-- mountains -->
+      <polygon points="300,332 356,332 328,296" fill="#d3bd8f"/><polygon points="328,296 356,332 328,332" fill="#bda876"/>
+      <polygon points="346,284 390,284 368,244" fill="#cdb488"/><polygon points="368,244 390,284 368,284" fill="#b39c6b"/>
+      <!-- compass -->
+      <g transform="translate(632,92)" opacity="0.78">
+        <circle r="19" fill="#ffffff" fill-opacity="0.5" stroke="#9c8560" stroke-width="1.4"/>
+        <polygon points="0,-14 5,3 0,-1 -5,3" fill="#c2410c"/>
+        <text x="0" y="-21" text-anchor="middle" font-size="12" font-weight="700" fill="#7a6a58" font-family="inherit">N</text>
+      </g>
+      <text x="474" y="132" font-size="13" letter-spacing="3" fill="#a58f63" fill-opacity="0.75" font-weight="700" font-family="inherit">THE BIG ISLAND</text>
+      <polyline id="route-wed" class="route" stroke="#ff6f61" points="126,284 150,320 180,378 150,320 158,346"/>
+      <polyline id="route-thu" class="route" stroke="#e2571f" points="150,320 180,378 455,415 150,320"/>
+      <polyline id="route-fri" class="route" stroke="#2f8f5b" points="150,320 196,318 150,320"/>
+      <polyline id="route-sat" class="route" stroke="#0e7c86" points="150,320 214,206 292,190 366,256 150,320"/>
+      <polyline id="route-sun" class="route" stroke="#6b5ca8" points="150,320 126,284"/>
+      <circle class="mk-dot" data-days="wed sun" cx="126" cy="284" r="5"/>
+      <text class="mk-label" x="136" y="281">✈ KOA</text>
+      <polygon class="mk-star" points="150,308 154,317 164,317 156,323 159,333 150,327 141,333 144,323 136,317 146,317"/>
+      <text class="mk-label" text-anchor="end" x="140" y="322">Kona ★</text>
+      <circle class="mk-dot" data-days="wed" cx="158" cy="346" r="5"/>
+      <text class="mk-sub" x="168" y="349">Keauhou · manta</text>
+      <circle class="mk-dot" data-days="fri" cx="196" cy="318" r="5"/>
+      <text class="mk-label" x="206" y="314">Holualoa 🎨</text>
+      <circle class="mk-dot" data-days="wed thu" cx="180" cy="378" r="5"/>
+      <text class="mk-sub" x="190" y="381">Kealakekua · coffee + cacao</text>
+      <circle class="mk-dot" data-days="sat" cx="214" cy="206" r="5"/>
+      <text class="mk-label" x="224" y="205">Hāpuna · spa</text>
+      <circle class="mk-dot" data-days="sat" cx="292" cy="188" r="5"/>
+      <text class="mk-label" x="302" y="184">Waimea 🍽️</text>
+      <circle class="mk-dot" data-days="sat" cx="366" cy="256" r="5"/>
+      <text class="mk-label" x="376" y="258">Mauna Kea 🔭</text>
+      <circle class="mk-dot" data-days="thu" cx="455" cy="415" r="5"/>
+      <text class="mk-label" x="465" y="417">Volcanoes 🌋</text>
+      <circle class="mk-off" cx="348" cy="510" r="5"/>
+      <text class="mk-sub" x="358" y="513">Punaluʻu · black sand</text>
+      <circle class="mk-off" cx="286" cy="556" r="5"/>
+      <text class="mk-sub" text-anchor="end" x="276" y="558">green sand</text>
+      <circle class="mk-off" cx="520" cy="296" r="5"/>
+      <text class="mk-sub" text-anchor="end" x="510" y="298">Hilo (not visited)</text>
+    </svg>
+  </div>
+  <div id="mk-legend"></div>
+
+  <script>
+  (function(){
+    var pick = document.querySelectorAll('.mk-btn');
+    var colors = {wed:'#ff6f61',thu:'#e2571f',fri:'#2f8f5b',sat:'#0e7c86',sun:'#6b5ca8'};
+    var legend = {
+      wed:'Wed · Land KOA → Foodland → cacao (Kealakekua) → check in → manta rays (Keauhou)',
+      thu:'Thu · Kona → Greenwell coffee → Volcanoes NP → home',
+      fri:'Fri · Rest day: Kona brunch + market → Holualoa art village → golden-hour photos',
+      sat:'Sat · Kohala: Fairmont spa → Hāpuna → Merriman’s (Waimea) → Mauna Kea stargazing',
+      sun:'Sun · Last Kona morning → KOA → fly home to SFO'
+    };
+    function show(day){
+      pick.forEach(function(b){ b.classList.toggle('active', b.dataset.day===day); });
+      document.querySelectorAll('.route').forEach(function(r){ r.style.opacity=0; });
+      var c = colors[day];
+      document.querySelectorAll('.mk-dot').forEach(function(dot){
+        var days=(dot.getAttribute('data-days')||'').split(' ');
+        if(days.indexOf(day)>-1){ dot.setAttribute('r','7.5'); dot.setAttribute('fill',c); }
+        else { dot.setAttribute('r','5'); dot.setAttribute('fill','#243542'); }
+      });
+      var r = document.getElementById('route-'+day);
+      if(r){
+        r.style.opacity=1;
+        var len = r.getTotalLength();
+        r.style.transition='none'; r.style.strokeDasharray=len; r.style.strokeDashoffset=len;
+        r.getBoundingClientRect();
+        r.style.transition='stroke-dashoffset 1.1s ease'; r.style.strokeDashoffset=0;
+      }
+      var lg=document.getElementById('mk-legend'); if(lg) lg.textContent=legend[day];
+    }
+    pick.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.day); }); });
+    var mapTab = document.querySelector('.tab-btn[data-tab="map"]');
+    if(mapTab) mapTab.addEventListener('click', function(){
+      setTimeout(function(){ var a=document.querySelector('.mk-btn.active'); show(a?a.dataset.day:'wed'); }, 80);
+    });
+    show('wed');
+  })();
+  </script>
+</section>
+
+<footer>Colors: transit · food · activity · relax · logistics. 📍 Underlined places open in Google Maps. Times &amp; costs are estimates.</footer>
+
+</div>
+
+<script>
+  document.querySelectorAll('.tab-btn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tab-btn').forEach(function(x){x.classList.remove('active');});
+      document.querySelectorAll('.tab-panel').forEach(function(p){p.classList.remove('active');});
+      b.classList.add('active');
+      document.getElementById(b.dataset.tab).classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+</script>
+<!-- ACTIVITY DETAIL MODAL -->
+<style>
+  .detail-plus{float:right;margin-left:8px;width:22px;height:22px;line-height:19px;text-align:center;
+    border:1.5px solid var(--accent);color:var(--accent);border-radius:50%;font-weight:700;font-size:14px}
+  tr.has-detail{cursor:pointer}
+  tr.has-detail:hover{filter:brightness(.97)}
+  #detail-overlay{position:fixed;inset:0;background:rgba(20,30,40,.55);display:none;
+    align-items:center;justify-content:center;padding:18px;z-index:100}
+  #detail-overlay.open{display:flex}
+  .detail-card{background:#fff;border-radius:16px;max-width:440px;width:100%;overflow:hidden;
+    box-shadow:0 18px 50px rgba(0,0,0,.35);max-height:90vh;display:flex;flex-direction:column}
+  .detail-banner{height:150px;display:flex;align-items:center;justify-content:center;font-size:4rem;flex:0 0 auto}
+  .detail-body{padding:18px 20px;overflow:auto}
+  .detail-body h3{font-size:1.25rem;color:var(--ink);margin-bottom:8px}
+  .detail-body p{color:#4a5560;font-size:.97rem}
+  .detail-tip{margin-top:12px;background:#f2f8f8;border-left:3px solid var(--accent);padding:9px 12px;border-radius:0 8px 8px 0;font-size:.9rem;color:#3a4a52}
+  .detail-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .detail-actions a,.detail-actions button{font:inherit;font-weight:700;border-radius:10px;padding:10px 16px;
+    cursor:pointer;text-decoration:none;border:none}
+  .detail-actions .maps{background:var(--accent);color:#fff}
+  .detail-actions .close{background:#eef2f4;color:var(--ink)}
+</style>
+<div id="detail-overlay">
+  <div class="detail-card">
+    <div class="detail-banner" id="detail-banner"></div>
+    <div class="detail-body">
+      <h3 id="detail-title"></h3>
+      <p id="detail-desc"></p>
+      <p class="detail-tip" id="detail-tip"></p>
+      <div class="detail-actions">
+        <a class="maps" id="detail-maps" href="#" target="_blank" rel="noopener">📍 Photos &amp; directions</a>
+        <button class="close" onclick="closeDetail()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var D = {
+    manta:{t:'Manta Ray Night Snorkel',e:'🐠',g:'linear-gradient(135deg,#0a2b3a,#0e7c86)',q:'Manta ray night snorkel Keauhou Bay',
+      d:'Kona is one of only a handful of places on Earth where reef manta rays gather predictably — locals have even catalogued and named dozens of individuals by the unique spot patterns on their bellies. After dark, dive lights shine down and draw dense clouds of plankton to the surface; the mantas arrive to feed, opening their mouths wide and doing slow backward somersaults, or "barrel rolls," to gather it. You simply hold a lit float at the surface (no diving, no experience needed) while animals with 12-foot wingspans loop within inches of you. It is eerily silent and genuinely awe-inducing.'},
+    cacao:{t:'Cacao Bean-to-Bar Tour',e:'🍫',g:'linear-gradient(135deg,#5b3a1e,#a8652f)',q:'Hale Cocoa Kealakekua',
+      d:'Hawaiʻi is the only US state with a climate that can grow cacao commercially, and the Big Island now has a small but serious craft-chocolate scene. At Hale Cocoa in South Kona you follow the whole process on one farm: walk the orchard, split a fresh pod to taste the sweet white fruit pulp that surrounds the beans (nothing like chocolate yet), then see fermenting, drying, roasting and stone-grinding. It ends with a flight of 5–7 single-origin bars so you can taste how soil and variety change the flavor — bright and fruity vs. deep and earthy.',
+      tip:'Runs Wed–Sat only; reserve the 3 PM Wednesday slot ahead.'},
+    coffee:{t:'Greenwell Farms Coffee Tour',e:'☕',g:'linear-gradient(135deg,#3a2a1a,#8a5a2b)',q:'Greenwell Farms Kealakekua',
+      d:'True "Kona coffee" can only come from this narrow belt of volcanic slope above Kailua — sunny mornings, cloudy humid afternoons, and rich lava soil create a microclimate found almost nowhere else, which is why the beans are so prized. Greenwell has farmed here since 1850 and its free guided walk takes you through the orchard and mill for the full story: cherry picking, pulping, drying on the hoshidana decks, and roasting, finishing with tastings of several roasts. It sits right on Hwy 11, so it doubles as a perfect break on the drive south to the volcano.',
+      tip:'No reservation needed — arrive 10–15 min before a tour.'},
+    volcano:{t:'Hawaiʻi Volcanoes National Park',e:'🌋',g:'linear-gradient(135deg,#3a1010,#c0392b)',q:'Hawaii Volcanoes National Park',
+      d:'A UNESCO World Heritage Site built around Kīlauea, one of the most active volcanoes on the planet and, in Hawaiian tradition, the home of Pele, the volcano goddess. Crater Rim Drive circles the vast summit caldera past hissing steam vents and sulphur banks, with overlooks staring straight down into the Halemaʻumaʻu crater. You also walk Nāhuku, a 500-year-old lava tube — a tunnel left behind when a river of molten rock drained away — through dripping rainforest. In the space of an hour the landscape flips from jungle to steaming black lava desert.',
+      tip:'Check the USGS/NPS eruption + road-closure status the morning you go; bring a rain jacket and a warm layer.'},
+    craters:{t:'Chain of Craters Road',e:'🛣️',g:'linear-gradient(135deg,#2a1a12,#7a4a2a)',q:'Chain of Craters Road',
+      d:'A stunning dead-end road that plunges about 3,700 feet from the summit to the sea, threading past a string of pit craters and enormous hardened lava flows — in places you can see exactly where 1970s eruptions buried the old road under black rock. Near the bottom is Puʻuloa, the largest petroglyph field in Hawaiʻi, with over 20,000 images carved into the lava, and the road ends at the Hōlei Sea Arch where lava cliffs meet crashing surf. It feels like driving across the surface of another planet.'},
+    glow:{t:'Lava Glow After Dark',e:'🔥',g:'linear-gradient(135deg,#3a0a0a,#ff6f2c)',q:'Uekahuna overlook Kilauea',
+      d:'Since late 2024 Kīlauea has erupted in dramatic episodes inside Halemaʻumaʻu, and when lava is active the molten rock lights the crater’s steam plume from below, throwing a deep orange glow across the night sky that you can see from the overlooks. It only reveals itself once it is fully dark. The catch is that the eruption pulses on and off over days, so seeing the glow is a spectacular bonus rather than a sure thing.'},
+    spa:{t:'Fairmont “Spa Without Walls”',e:'💆‍♀️',g:'linear-gradient(135deg,#0e7c86,#5bbfc9)',q:'Fairmont Orchid Spa Without Walls',
+      d:'The Fairmont Orchid’s signature spa on the Kohala coast trades treatment rooms for open-air hale (huts) tucked beside a waterfall and the ocean — your massage happens with waves breaking a few feet away and the trade winds coming through. The treatment leans on Hawaiian traditions: lomilomi, a flowing, rhythmic native massage, and a body wrap using māmaki, an endemic Hawaiian tea plant. It’s the island’s classic splurge, and Hāpuna Beach is right next door for after.'},
+    hapuna:{t:'Hāpuna Beach',e:'🏖️',g:'linear-gradient(135deg,#e0a94b,#f4d68a)',q:'Hapuna Beach State Recreation Area',
+      d:'A half-mile crescent of wide, powder-white sand on the sunny, dry Kohala coast — one of the largest white-sand beaches on an island otherwise known for black and even green sand, and a regular on "best beaches in the US" lists. The water is clear turquoise and usually gentle in the morning, with plenty of room to spread out. It sits between the Fairmont and Mauna Lani resorts, so it pairs perfectly with the spa.'},
+    stars:{t:'Mauna Kea Stargazing',e:'🔭',g:'linear-gradient(135deg,#0b1622,#3b3f7a)',q:'Mauna Kea Visitor Information Station',
+      d:'Mauna Kea is the tallest mountain on Earth measured from its base on the sea floor, and its summit hosts a cluster of the world’s most powerful observatories precisely because the air here is so dark, dry and still. It is also deeply sacred in Hawaiian culture — the realm of the gods. From the Visitor Station at 9,200 feet, already above ~40% of the atmosphere and most clouds, you watch the sun set through the cloud layer and then the Milky Way blaze overhead, often with staff telescopes and laser sky-tours set up.',
+      tip:'Dress for near-freezing (hat, jacket, closed shoes) and acclimate ~30 min at the station. The summit itself needs 4WD and is often restricted.'},
+    artvillage:{t:'Holualoa Art Village',e:'🎨',g:'linear-gradient(135deg,#7a4a8a,#c98bd0)',q:'Holualoa Village Hawaii',
+      d:'A former coffee-plantation town strung along one lane in the hills 10 minutes above Kona, Holualoa has reinvented itself as a genuine artists’ colony. Its old wooden storefronts and the historic pink Kona Hotel now house glassblowing studios, potters, painters and jewelers, along with tiny coffee and chocolate shops — all within a walkable couple of blocks. At ~1,400 feet it’s cooler and greener than the coast, with sweeping views back down to the sea.'},
+    photos:{t:'Golden-Hour Photoshoot',e:'📸',g:'linear-gradient(135deg,#c2410c,#ffb36b)',q:'Magic Sands Beach Kailua-Kona',
+      d:'A private session with a local photographer on a Kona beach during golden hour — the warm, low-angle light in the hour before sunset. Because the sun is near the horizon, the light is soft and directional and wraps flatteringly around faces (the opposite of harsh overhead midday sun), and the sky often turns pink and gold behind you. The west-facing Kona coast is ideal for it, with the sun setting straight out over the water.'}
+  };
+  var order = ['Manta ray','Cacao','Greenwell','Crater Rim','Chain of Craters','Lava glow','Fairmont','Hāpuna','Stargazing','Holualoa art village','photoshoot'];
+  var keymap = {'Manta ray':'manta','Cacao':'cacao','Greenwell':'coffee','Crater Rim':'volcano','Chain of Craters':'craters','Lava glow':'glow','Fairmont':'spa','Hāpuna':'hapuna','Stargazing':'stars','Holualoa art village':'artvillage','photoshoot':'photos'};
+  var rows = document.querySelectorAll('#itinerary tr.activity, #itinerary tr.relax');
+  rows.forEach(function(tr){
+    var cell = tr.querySelector('td.a'); if(!cell) return;
+    var txt = cell.textContent;
+    for(var i=0;i<order.length;i++){
+      if(txt.indexOf(order[i])>-1){
+        tr.classList.add('has-detail');
+        tr.setAttribute('data-key', keymap[order[i]]);
+        var plus=document.createElement('span'); plus.className='detail-plus'; plus.textContent='＋';
+        cell.insertBefore(plus, cell.firstChild);
+        tr.addEventListener('click', function(e){ if(e.target.closest('a')) return; openDetail(this.getAttribute('data-key')); });
+        break;
+      }
+    }
+  });
+  window.openDetail=function(key){
+    var d=D[key]; if(!d) return;
+    var b=document.getElementById('detail-banner');
+    b.style.background=d.g; b.textContent=d.e;
+    document.getElementById('detail-title').textContent=d.t;
+    document.getElementById('detail-desc').textContent=d.d;
+    var tipEl=document.getElementById('detail-tip');
+    if(d.tip){ tipEl.textContent='💡 '+d.tip; tipEl.style.display='block'; } else { tipEl.style.display='none'; }
+    var mapsEl=document.getElementById('detail-maps');
+    mapsEl.textContent='📍 Open in Google Maps';
+    mapsEl.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(d.q);
+    document.getElementById('detail-overlay').classList.add('open');
+  };
+  window.closeDetail=function(){ document.getElementById('detail-overlay').classList.remove('open'); };
+  document.getElementById('detail-overlay').addEventListener('click', function(e){ if(e.target===this) closeDetail(); });
+})();
+</script>
+</body>
+</html>
